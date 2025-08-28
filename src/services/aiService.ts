@@ -111,14 +111,25 @@ export class AIService {
       const parsedResponse = JSON.parse(cleanResponse);
       
       if (parsedResponse.rules && Array.isArray(parsedResponse.rules)) {
-        return parsedResponse.rules.map((rule: any, index: number) => ({
-          id: `ai-rule-${index}`,
-          type: rule.type || 'special',
-          name: rule.name || `Règle ${index + 1}`,
-          description: rule.description || 'Règle générée par IA',
-          code: rule.code || `// Règle: ${rule.name}`,
-          parameters: rule.parameters || {}
-        }));
+        return parsedResponse.rules.map(
+          (
+            rule: {
+              type?: string;
+              name?: string;
+              description?: string;
+              code?: string;
+              parameters?: Record<string, unknown>;
+            },
+            index: number
+          ) => ({
+            id: `ai-rule-${index}`,
+            type: rule.type || 'special',
+            name: rule.name || `Règle ${index + 1}`,
+            description: rule.description || 'Règle générée par IA',
+            code: rule.code || `// Règle: ${rule.name}`,
+            parameters: rule.parameters || {}
+          })
+        );
       }
     } catch (error) {
       console.error('Erreur lors du parsing de la réponse IA:', error);
@@ -263,7 +274,7 @@ export class AIService {
       if (parsedResponse.description) {
         return parsedResponse.description;
       }
-    } catch (error) {
+    } catch {
       // Ignore parsing errors
     }
 

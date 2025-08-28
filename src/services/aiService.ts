@@ -65,7 +65,7 @@ export class AIService {
     Génère du code JavaScript fonctionnel pour chaque règle.`;
 
     const requestBody = {
-      model: "local-model",
+      model: "openai/gpt-oss-20b",
       messages: [
         {
           role: "system",
